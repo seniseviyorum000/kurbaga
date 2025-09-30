@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oyun Başlatıcı</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 3s ease;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 40px;
+            max-width: 900px;
+        }
+
+        .game-button {
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .game-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .game-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            position: relative;
+        }
+
+        .game-number {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .bg-1 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .bg-2 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .bg-3 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .bg-4 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .bg-5 { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .bg-6 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+
+        .game-title {
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                padding: 20px;
+            }
+            
+            .game-button {
+                width: 130px;
+                height: 130px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="https://yell0wsuit.page/assets/games/ctr-holiday/index.html" class="game-button" target="_blank">
+            <div class="game-icon bg-1">
+                🐸
+                <span class="game-number">1</span>
+            </div>
+            <span class="game-title">Cut the Rope Holiday</span>
+        </a>
+
+        <a href="https://yell0wsuit.page/assets/games/ctr-TimeTravel/index.html" class="game-button" target="_blank">
+            <div class="game-icon bg-2">
+                🐸
+                <span class="game-number">2</span>
+            </div>
+            <span class="game-title">Cut the Rope Time Travel</span>
+        </a>
+
+        <a href="https://yell0wsuit.page/assets/games/ctrexp/index.html" class="game-button" target="_blank">
+            <div class="game-icon bg-3">
+                🐸
+                <span class="game-number">3</span>
+            </div>
+            <span class="game-title">Cut the Rope Experiments</span>
+        </a>
+
+        <a href="https://yell0wsuit.page/assets/games/ctrm/index.html" class="game-button" target="_blank">
+            <div class="game-icon bg-4">
+                🐸
+                <span class="game-number">4</span>
+            </div>
+            <span class="game-title">Cut the Rope Magic</span>
+        </a>
+
+        <a href="https://yell0wsuit.page/assets/games/ctr2/index.html" class="game-button" target="_blank">
+            <div class="game-icon bg-5">
+                🐸
+                <span class="game-number">5</span>
+            </div>
+            <span class="game-title">Cut the Rope 2</span>
+        </a>
+
+        <a href="https://yell0wsuit.page/assets/games/CutTheRope/index.html" class="game-button" target="_blank">
+            <div class="game-icon bg-6">
+                🐸
+                <span class="game-number">6</span>
+            </div>
+            <span class="game-title">Cut the Rope</span>
+        </a>
+    </div>
+
+    <script>
+        // Yeşil ton değiştirme animasyonu
+        const greenShades = [
+            '#2ecc71', '#27ae60', '#16a085', '#1abc9c',
+            '#3498db', '#2980b9', '#1e8449', '#229954',
+            '#28b463', '#52be80', '#7dcea0', '#a9dfbf',
+            '#17a589', '#138d75', '#0e6655', '#58d68d'
+        ];
+
+        let currentIndex = 0;
+
+        function changeBackground() {
+            currentIndex = (currentIndex + 1) % greenShades.length;
+            document.body.style.backgroundColor = greenShades[currentIndex];
+        }
+
+        // Her 3 saniyede bir renk değiştir
+        setInterval(changeBackground, 3000);
+        
+        // İlk rengi ayarla
+        document.body.style.backgroundColor = greenShades[0];
+    </script>
+</body>
+</html>
